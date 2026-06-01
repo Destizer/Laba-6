@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Плагин анализа текстов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+    <header class="site-header">
+        <span class="eyebrow">// система проверки</span>
+        <h1>Анализ текстов<br><span>курсовых работ</span></h1>
+        <p class="subtitle">Загрузите документ для проверки уникальности и анализа</p>
+    </header>
+
+    <div class="student-form">
+        <h2>Данные студента</h2>
+        <div class="form-grid">
+            <div class="form-group full">
+                <label for="fio">ФИО</label>
+                <input type="text" id="fio" placeholder="Иванов Иван Иванович" required>
+            </div>
+            <div class="form-group">
+                <label for="course">Курс</label>
+                <input type="number" id="course" placeholder="3" min="1" max="6" required>
+            </div>
+            <div class="form-group">
+                <label for="group">Группа</label>
+                <input type="text" id="group" placeholder="ИВТ-21" required>
+            </div>
+            <div class="form-group">
+                <label for="faculty">Факультет</label>
+                <input type="text" id="faculty" placeholder="Информационных технологий" required>
+            </div>
+            <div class="form-group">
+                <label for="direction">Направление подготовки</label>
+                <input type="text" id="direction" placeholder="09.03.01 ИВТ" required>
+            </div>
+        </div>
+    </div>
+
+    <div class="upload-area" id="uploadArea">
+        <span class="upload-icon">📄</span>
+        <p>Перетащите сюда текстовый документ (.doc, .docx)<br>или выберите файл вручную</p>
+        <input type="file" id="fileInput" accept=".doc,.docx" hidden>
+        <button onclick="document.getElementById('fileInput').click()">
+            Выбрать файл
+        </button>
+    </div>
+
+    <div id="progress" style="display: none;">
+        <p>Загрузка: <span id="progressPercent">0%</span></p>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <div id="result" style="display: none;"></div>
+
+    <div class="actions">
+        <a href="list.html" class="btn">Список документов</a>
+    </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
